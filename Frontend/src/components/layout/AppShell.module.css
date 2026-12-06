@@ -1,0 +1,34 @@
+.shell {
+  min-block-size: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+  .shell {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+}
+
+.mainColumn {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+.main {
+  flex: 1 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-10);
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: var(--space-6) var(--space-8) var(--space-12);
+  }
+}
+
+.content {
+  inline-size: min(100%, 68rem);
+  margin-inline: auto;
+}

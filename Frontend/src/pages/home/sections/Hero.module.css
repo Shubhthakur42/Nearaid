@@ -1,0 +1,301 @@
+.hero {
+  padding-block: clamp(2.75rem, 5vw, 4.75rem) clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 36rem;
+}
+
+.headline {
+  font-size: var(--text-hero);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.07;
+}
+
+.supporting {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block-start: var(--space-1);
+}
+
+.emergencyLine {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.emergencyLine strong {
+  color: var(--text-primary);
+}
+
+/* Animated lifecycle stage visual */
+.stageCard {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--teal-border);
+  background-color: var(--surface-1);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 var(--highlight-edge), var(--shadow-lg);
+}
+
+.stageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-block-end: 1px solid var(--border-subtle);
+  background-color: var(--surface-2);
+}
+
+.requestMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.requestTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.requestSub {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.mapCanvas {
+  position: relative;
+  block-size: 19.5rem;
+  background-color: #050912;
+  background-image: radial-gradient(circle at 50% 50%, rgba(16, 222, 194, 0.08), transparent 64%);
+  overflow: hidden;
+}
+
+.mapSvg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.pulseRing {
+  transform-origin: 220px 156px;
+  animation: beaconPulse 2.4s var(--ease-out) infinite;
+}
+
+@keyframes beaconPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.responderMarker {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background-color: rgba(20, 34, 59, 0.94);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transform: translate(-50%, -50%);
+  transition:
+    inset-block-start 0.9s var(--ease-out),
+    inset-inline-start 0.9s var(--ease-out),
+    opacity 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out);
+  white-space: nowrap;
+}
+
+.responderDimmed {
+  opacity: 0.38;
+}
+
+.responderActive {
+  border-color: var(--teal-bright);
+  background-color: rgba(16, 222, 194, 0.18);
+}
+
+.responderDot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--teal-bright);
+}
+
+.responderMutedDot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--text-tertiary);
+}
+
+.requesterBadge {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.625rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--amber-border);
+  background-color: rgba(20, 34, 59, 0.96);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: border-color 0.3s var(--ease-out);
+}
+
+.requesterBadgeClaimed {
+  border-color: var(--teal-border);
+}
+
+.requesterBadgeResolved {
+  border-color: var(--green-border);
+}
+
+.statusPanel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-block-start: 1px solid var(--border-subtle);
+  background-color: var(--surface-1);
+}
+
+.statusSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.statusCaption {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.statusCaption strong {
+  color: var(--text-primary);
+}
+
+.playToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.playToggle:hover {
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.lifecycleRail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.stageButton {
+  display: grid;
+  gap: 0.25rem;
+  text-align: start;
+  padding: 0.5rem 0.625rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-2);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.stageButton:hover {
+  border-color: var(--border-default);
+}
+
+.stageButtonCurrent {
+  border-color: var(--teal-border);
+  background-color: var(--surface-3);
+}
+
+.stageButtonDone {
+  border-color: var(--green-border);
+}
+
+.stageCode {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.stageTime {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .lifecycleRail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseRing {
+    animation: none;
+  }
+
+  .responderMarker {
+    transition: none;
+  }
+}

@@ -1,0 +1,97 @@
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 860px) {
+  .layout {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-10);
+    align-items: start;
+  }
+}
+
+.points {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.point {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.pointIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background-color: var(--surface-2);
+  color: var(--sky);
+}
+
+.pointTitle {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-block-end: var(--space-1);
+}
+
+.pointBody {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.calloutStack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.emergencyCard {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--red-border);
+  background-color: var(--red-soft);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.emergencyHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+}
+
+.emergencyTitle {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.emergencyBody {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: var(--leading-normal);
+}
+
+.honestCard {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-2);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.honestTitle {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.honestBody {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}

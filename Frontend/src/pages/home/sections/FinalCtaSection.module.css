@@ -1,0 +1,39 @@
+.panel {
+  display: grid;
+  gap: var(--space-6);
+  padding: clamp(2rem, 5vw, 3.25rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--teal-border);
+  background-color: var(--surface-2);
+  background-image: radial-gradient(circle at 92% 18%, rgba(16, 222, 194, 0.12), transparent 52%);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 768px) {
+  .panel {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: 38rem;
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.body {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

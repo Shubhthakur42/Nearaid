@@ -1,0 +1,40 @@
+.wrap {
+  min-block-size: calc(100dvh - 16rem);
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-16);
+}
+
+.card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-inline-size: 32rem;
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-1);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--teal-bright);
+}
+
+.title {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+}
+
+.body {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}

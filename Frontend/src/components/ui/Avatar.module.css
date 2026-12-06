@@ -1,0 +1,31 @@
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background-color: var(--teal-soft);
+  border: 1px solid var(--teal-border);
+  color: var(--teal-bright);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.sm {
+  inline-size: 2rem;
+  block-size: 2rem;
+  font-size: var(--text-xs);
+}
+
+.md {
+  inline-size: 2.375rem;
+  block-size: 2.375rem;
+  font-size: var(--text-sm);
+}
+
+.lg {
+  inline-size: 3rem;
+  block-size: 3rem;
+  font-size: var(--text-base);
+}
