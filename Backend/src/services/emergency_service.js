@@ -2,6 +2,13 @@
 const { emergencyRepository } = require("../repositories");
 const { ApiError } = require("../utils");
 
+// Round to 2 decimal places (about 1 km). Anyone who is not yet involved in a
+// request only ever sees this approximate point, never the exact one.
+const coarsenLocation = (location) => ({
+  type: "Point",
+  coordinates: location.coordinates.map((c) => Math.round(c * 100) / 100),
+});
+
 class EmergencyService {
   async createRequest(requesterId, { type, severity, description, coordinates }) {
     if (!coordinates || coordinates.length !== 2) {
@@ -34,7 +41,19 @@ class EmergencyService {
     if (!isAdmin && !isRequester && !isAssignedResponder && !isApprovedResponderViewingOpen) {
       throw new ApiError(403, "You do not have access to this emergency request");
     }
-    return emergency;
+
+    const result = emergency.toObject();
+
+    // An approved responder previewing a still-open request gets an approximate
+    // location and no contact details. Exact details unlock once they accept it.
+    if (!isAdmin && !isRequester && !isAssignedResponder) {
+      result.location = coarsenLocation(result.location);
+      result.requester = result.requester
+        ? { _id: result.requester._id, name: result.requester.name }
+        : null;
+    }
+
+    return result;
   }
 
   async getMyRequests(requesterId, options) {
@@ -49,7 +68,19 @@ class EmergencyService {
     if (!coordinates || coordinates.length !== 2) {
       throw new ApiError(400, "Valid coordinates are required");
     }
-    return emergencyRepository.findOpenNearby(coordinates, maxDistanceMeters, userId);
+
+    const requests = await emergencyRepository.findOpenNearby(
+      coordinates,
+      maxDistanceMeters,
+      userId
+    );
+
+    // Matching uses the exact point inside the database; responders only receive the approximate one
+    return requests.map((request) => {
+      const obj = request.toObject();
+      obj.location = coarsenLocation(obj.location);
+      return obj;
+    });
   }
 
   // An approved responder claims an open request

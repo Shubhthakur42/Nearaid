@@ -20,7 +20,7 @@ This README is written to be **studied**, not just skimmed. It explains what eac
 8. [Authorization and access control](#8-authorization-and-access-control)
 9. [The emergency state machine](#9-the-emergency-state-machine)
 10. [Responder applications and admin review](#10-responder-applications-and-admin-review)
-11. [Frontend architecture](#11-frontend-architecture)
+11. [Frontend architecture](#11-frontend-architecture) 
 12. [Frontend folder structure](#12-frontend-folder-structure)
 13. [How the frontend and backend talk](#13-how-the-frontend-and-backend-talk)
 14. [API overview](#14-api-overview)

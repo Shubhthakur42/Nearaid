@@ -6,9 +6,9 @@ const { userRepository } = require("../repositories");
 const { ApiError } = require("../utils");
 
 const verifyJWT = asyncHandler(async (req, res, next) => {
-      const token =
-    req.header("Authorization")?.replace("Bearer ", "") ||
-    req.cookies?.accessToken;
+  // An explicit Authorization header wins over an ambient cookie
+  const token =
+    req.header("Authorization")?.replace("Bearer ", "") || req.cookies?.accessToken;
 
   if (!token) {
     throw new ApiError(401, "Unauthorized request — no token provided");
@@ -21,16 +21,22 @@ const verifyJWT = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, "Invalid or expired access token");
   }
 
+  // Load the user from the database instead of trusting the token payload
   const user = await userRepository.findById(decoded.id);
   if (!user) {
     throw new ApiError(401, "User no longer exists");
+  }
+
+  // Deactivation takes effect immediately, not when the token expires
+  if (user.isActive === false) {
+    throw new ApiError(403, "Your account has been deactivated. Contact support.");
   }
 
   req.user = user;
   next();
 });
 
-// Role-based access control, used after verifyJWT
+// Role check, used after verifyJWT: authorizeRoles("admin") or authorizeRoles("user")
 const authorizeRoles = (...allowedRoles) => {
   return (req, res, next) => {
     if (!req.user) {

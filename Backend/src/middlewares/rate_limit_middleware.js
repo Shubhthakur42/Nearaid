@@ -1,0 +1,26 @@
+// src/middlewares/rate_limit_middleware.js
+const rateLimit = require("express-rate-limit");
+const { ApiError } = require("../utils");
+
+// Route the rejection through the global error handler so it has the standard JSON shape
+const rejectWith = (message) => (req, res, next) => next(new ApiError(429, message));
+
+// Brute-force protection for login and registration
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: rejectWith("Too many attempts. Please wait a few minutes and try again."),
+});
+
+// General protection for the whole API (generous enough for the polling the UI does)
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 1000,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: rejectWith("Too many requests. Please slow down."),
+});
+
+module.exports = { authLimiter, apiLimiter };
