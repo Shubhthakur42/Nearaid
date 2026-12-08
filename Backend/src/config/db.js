@@ -1,19 +1,20 @@
 // src/config/db.js
-// npm install mongoose downloads and adds the Mongoose library to your Node.js project.
-const mongoose = require("mongoose");  // Imports the mongoose npm package into the file.
+const mongoose = require("mongoose");
 const env = require("./env");
 
 const connectDB = async () => {
   try {
-    const connectionInstance = await mongoose.connect(
-      `${env.MONGODB_URI}/${env.DB_NAME}`
-    );
+    // dbName is passed as an option, so both a local URI and an Atlas
+    // "mongodb+srv://...?retryWrites=true" string work exactly as copied.
+    const connectionInstance = await mongoose.connect(env.MONGODB_URI, {
+      dbName: env.DB_NAME,
+    });
     console.log(
       `✅ MongoDB connected: ${connectionInstance.connection.host}/${connectionInstance.connection.name}`
     );
   } catch (error) {
     console.error("❌ MongoDB connection failed:", error.message);
-    process.exit(1); // exit process with failure
+    process.exit(1);
   }
 };
 

@@ -1,8 +1,6 @@
 // src/routes/auth_routes.js
 const express = require("express");
 const router = express.Router();
-const { registerValidator, loginValidator } = require("../validators");
-const { verifyJWT, validate } = require("../middlewares");
 
 const {
   registerUser,
@@ -12,16 +10,15 @@ const {
   getCurrentUser,
 } = require("../controllers/auth_controller");
 
+const { verifyJWT, validate, authLimiter } = require("../middlewares");
+const { registerValidator, loginValidator } = require("../validators");
 
-router.post("/register", registerValidator, validate, registerUser);
-router.post("/login", loginValidator, validate, loginUser);
-
-// ---- Public routes ----
-router.post("/register", registerUser);
-router.post("/login", loginUser);
+// ---- Public routes (rate limited against brute force) ----
+router.post("/register", authLimiter, registerValidator, validate, registerUser);
+router.post("/login", authLimiter, loginValidator, validate, loginUser);
 router.post("/refresh-token", refreshAccessToken);
 
-// ---- Protected routes (require valid access token) ----
+// ---- Protected routes ----
 router.post("/logout", verifyJWT, logoutUser);
 router.get("/me", verifyJWT, getCurrentUser);
 

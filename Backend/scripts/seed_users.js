@@ -4,6 +4,11 @@ require("dotenv").config();
 const mongoose = require("mongoose");
 const { User } = require("../src/models");
 
+if (process.env.NODE_ENV === "production") {
+  console.error("Refusing to run the seed script in production.");
+  process.exit(1);
+}
+
 (async () => {
   await mongoose.connect(`${process.env.MONGODB_URI}/${process.env.DB_NAME}`);
 
