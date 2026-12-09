@@ -1,24 +1,62 @@
 .hero {
-  padding-block: clamp(2.75rem, 5vw, 4.75rem) clamp(3.5rem, 6vw, 5.5rem);
+  padding-block-end: clamp(3.5rem, 6vw, 5.5rem);
 }
 
-.layout {
-  display: grid;
-  gap: var(--space-10);
+.banner {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg-ink);
+  animation: bannerReveal 700ms ease-out both;
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.76) 42%, rgba(0, 0, 0, 0.14) 100%),
+    url('../../../images/homePage.jpg');
+  background-size: cover;
+  background-position: center 43%;
+}
+
+.bannerInner {
+  display: flex;
   align-items: center;
-}
-
-@media (min-width: 960px) {
-  .layout {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
-    gap: var(--space-12);
-  }
+  min-block-size: clamp(32rem, 58vw, 44rem);
+  padding-block: var(--space-12);
 }
 
 .copy {
   display: grid;
   gap: var(--space-5);
-  max-inline-size: 36rem;
+  max-inline-size: 42rem;
+}
+
+.copy > * {
+  animation: contentReveal 650ms var(--ease-out) both;
+}
+
+.copy > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.copy > :nth-child(3) {
+  animation-delay: 150ms;
+}
+
+.copy > :nth-child(4) {
+  animation-delay: 220ms;
+}
+
+.copy > :nth-child(5) {
+  animation-delay: 290ms;
+}
+
+.eyebrow {
+  color: var(--teal-bright);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.headlineAccent {
+  display: block;
+  color: var(--teal-bright);
 }
 
 .headline {
@@ -54,8 +92,27 @@
   color: var(--text-primary);
 }
 
+.demo {
+  display: grid;
+  gap: var(--space-6);
+  padding-block-start: clamp(3rem, 6vw, 5rem);
+}
+
+.demoIntro {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 42rem;
+}
+
+.demoTitle {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+}
+
 /* Animated lifecycle stage visual */
 .stageCard {
+  inline-size: min(100%, 960px);
+  margin-inline: auto;
   border-radius: var(--radius-lg);
   border: 1px solid var(--teal-border);
   background-color: var(--surface-1);
@@ -94,9 +151,9 @@
 
 .mapCanvas {
   position: relative;
-  block-size: 19.5rem;
-  background-color: #050912;
-  background-image: radial-gradient(circle at 50% 50%, rgba(16, 222, 194, 0.08), transparent 64%);
+  block-size: clamp(14rem, 24vw, 16rem);
+  background-color: #080708;
+  background-image: radial-gradient(circle at 50% 50%, rgba(242, 201, 76, 0.1), transparent 64%);
   overflow: hidden;
 }
 
@@ -129,7 +186,7 @@
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-default);
-  background-color: rgba(20, 34, 59, 0.94);
+  background-color: rgba(23, 22, 25, 0.94);
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -149,7 +206,7 @@
 
 .responderActive {
   border-color: var(--teal-bright);
-  background-color: rgba(16, 222, 194, 0.18);
+  background-color: rgba(242, 201, 76, 0.18);
 }
 
 .responderDot {
@@ -177,7 +234,7 @@
   padding: 0.3rem 0.625rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--amber-border);
-  background-color: rgba(20, 34, 59, 0.96);
+  background-color: rgba(23, 22, 25, 0.96);
   color: var(--text-primary);
   font-size: 0.75rem;
   font-weight: 700;
@@ -291,11 +348,36 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .banner,
+  .copy > * {
+    animation: none;
+  }
+
   .pulseRing {
     animation: none;
   }
 
   .responderMarker {
     transition: none;
+  }
+}
+
+@keyframes bannerReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes contentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

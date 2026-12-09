@@ -47,7 +47,7 @@ export function FaqSection() {
   const baseId = useId();
 
   return (
-    <section id="faq" className={homeStyles.section} aria-labelledby="faq-heading">
+    <section id="faq" className={`${homeStyles.section} ${styles.section}`} aria-labelledby="faq-heading">
       <div className={`container ${styles.layout}`}>
         <div className={styles.intro}>
           <h2 id="faq-heading" className={styles.title}>

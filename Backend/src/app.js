@@ -1,4 +1,5 @@
 // src/app.js
+const fs = require("fs");
 const path = require("path");
 const express = require("express");
 const cors = require("cors");
@@ -14,7 +15,7 @@ const isProd = env.NODE_ENV === "production";
 
 // Hosts like Render put a proxy in front of the app. Without this, every visitor
 // looks like the same IP and rate limiting would punish everyone together.
-app.set("trust proxy", 1);
+app.set("trust proxy", env.TRUST_PROXY);
 
 // Security headers. Images are allowed from https: so map tiles can load.
 app.use(
@@ -44,16 +45,18 @@ app.get("/health", (req, res) => {
 // The whole API lives under one mount point, behind the general rate limiter
 app.use("/api/v1", apiLimiter, routes);
 
-if (isProd) {
-  // Serve the built React app and fall back to index.html for client-side routes
-  const clientDist = path.resolve(__dirname, "../../Frontend/dist");
+const clientDist = path.resolve(__dirname, "../../Frontend/dist");
 
+if (isProd && fs.existsSync(clientDist)) {
+  // Single-server deployment: serve the built React app and fall back to
+  // index.html for client-side routes
   app.use(express.static(clientDist));
   app.get("*", (req, res, next) => {
     if (req.path.startsWith("/api")) return next();
     res.sendFile(path.join(clientDist, "index.html"));
   });
 } else {
+  // API-only deployment (frontend hosted elsewhere) and local development
   app.get("/", (req, res) => {
     res.send("NearAid API is running");
   });

@@ -61,38 +61,48 @@ export function Hero() {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
-      <div className={`container ${styles.layout}`}>
-        <div className={styles.copy}>
-          <h1 id="hero-heading" className={styles.headline}>
-            Know someone nearby is actually coming.
-          </h1>
-          <p className={styles.supporting}>
-            NearAid connects people in distress with admin-approved responders nearby, assigns one clear person to help, and tracks every step from open alert to resolution.
-          </p>
+      <div className={styles.banner}>
+        <div className={`container ${styles.bannerInner}`}>
+          <div className={styles.copy}>
+            <p className={styles.eyebrow}>NEARAID COMMUNITY RESPONSE</p>
+            <h1 id="hero-heading" className={styles.headline}>
+              Your safety.
+              <span className={styles.headlineAccent}>Our responsibility.</span>
+            </h1>
+            <p className={styles.supporting}>
+              When every moment matters, connect with approved people nearby and follow a clear path to help.
+            </p>
 
-          <div className={styles.actions}>
-            {user ? (
-              <Button as={Link} to={dashboardPath} variant="primary" size="lg">
-                Open dashboard
+            <div className={styles.actions}>
+              {user ? (
+                <Button as={Link} to={dashboardPath} variant="primary" size="lg">
+                  Open dashboard
+                </Button>
+              ) : (
+                <Button as={Link} to="/register" variant="primary" size="lg">
+                  Get help or offer help
+                </Button>
+              )}
+              <Button as="a" href="#how-it-works" variant="secondary" size="lg">
+                How it works <ArrowRight size={16} aria-hidden="true" style={{ display: 'inline', verticalAlign: 'text-bottom', marginInlineStart: '0.25rem' }} />
               </Button>
-            ) : (
-              <Button as={Link} to="/register" variant="primary" size="lg">
-                Get started
-              </Button>
-            )}
-            <Button as="a" href="#how-it-works" variant="secondary" size="lg">
-              See how it works <ArrowRight size={16} aria-hidden="true" style={{ display: 'inline', verticalAlign: 'text-bottom', marginInlineStart: '0.25rem' }} />
-            </Button>
+            </div>
+
+            <p className={styles.emergencyLine}>
+              <PhoneCall size={15} aria-hidden="true" style={{ color: 'var(--red)', flexShrink: 0 }} />
+              <span>
+                In a life-threatening emergency, call <strong>112</strong> first.
+              </span>
+            </p>
           </div>
-
-          <p className={styles.emergencyLine}>
-            <PhoneCall size={15} aria-hidden="true" style={{ color: 'var(--red)', flexShrink: 0 }} />
-            <span>
-              In a life-threatening emergency, call <strong>112</strong> first.
-            </span>
-          </p>
         </div>
+      </div>
 
+      <div className={`container ${styles.demo}`}>
+        <div className={styles.demoIntro}>
+          <p className={styles.eyebrow}>HELP, WITH A CLEAR NEXT STEP</p>
+          <h2 className={styles.demoTitle}>See how nearby support comes together.</h2>
+        </div>
         <div className={styles.stageCard} aria-label="Interactive simulation of a NearAid emergency request lifecycle">
           <div className={styles.stageHeader}>
             <div className={styles.requestMeta}>
@@ -131,16 +141,16 @@ export function Hero() {
               </g>
 
               {/* Range rings around requester */}
-              <circle cx="220" cy="156" r="58" fill="none" stroke="rgba(20,184,166,0.18)" strokeDasharray="4 4" />
-              <circle cx="220" cy="156" r="118" fill="none" stroke="rgba(20,184,166,0.12)" strokeDasharray="4 4" />
+              <circle cx="220" cy="156" r="58" fill="none" stroke="rgba(242,201,76,0.2)" strokeDasharray="4 4" />
+              <circle cx="220" cy="156" r="118" fill="none" stroke="rgba(242,201,76,0.14)" strokeDasharray="4 4" />
 
               {current.status === 'open' ? (
                 <circle
                   cx="220"
                   cy="156"
                   r="34"
-                  fill="rgba(245,165,36,0.14)"
-                  stroke="rgba(245,165,36,0.45)"
+                  fill="rgba(242,201,76,0.14)"
+                  stroke="rgba(242,201,76,0.5)"
                   strokeWidth="1.5"
                   className={styles.pulseRing}
                 />
@@ -153,7 +163,7 @@ export function Hero() {
                   y1="156"
                   x2="343"
                   y2="81"
-                  stroke={isResolved ? '#34D399' : '#2DD4BF'}
+                  stroke={isResolved ? '#34D399' : '#F2C94C'}
                   strokeWidth="2.5"
                   strokeDasharray={current.status === 'accepted' ? '6 4' : undefined}
                 />

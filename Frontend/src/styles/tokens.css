@@ -1,38 +1,38 @@
-/* NearAid Design Tokens — Refined Midnight Sapphire & Luminous Teal */
+/* NearAid Design Tokens — graphite, warm brown, and golden yellow */
 :root {
   color-scheme: dark;
 
-  /* Base & surface hierarchy (distinct luminance steps so cards pop) */
-  --bg-ink: #070B14;
-  --surface-1: #0D1628;
-  --surface-2: #14223B;
-  --surface-3: #1C2F50;
-  --surface-elevated: #233960;
+  /* Base & surface hierarchy */
+  --bg-ink: #000000;
+  --surface-1: #171619;
+  --surface-2: #242328;
+  --surface-3: #37363D;
+  --surface-elevated: #45444B;
 
   /* Borders & subtle edge light */
-  --border-subtle: rgba(148, 179, 224, 0.14);
-  --border-default: rgba(148, 179, 224, 0.24);
-  --border-strong: rgba(148, 179, 224, 0.4);
+  --border-subtle: rgba(112, 112, 112, 0.2);
+  --border-default: rgba(112, 112, 112, 0.38);
+  --border-strong: rgba(136, 106, 74, 0.72);
   --highlight-edge: rgba(255, 255, 255, 0.08);
 
   /* Brand & semantic accents */
-  --teal: #10DEC2;
-  --teal-bright: #42F5DC;
-  --teal-hover: #0CC4AB;
-  --teal-soft: rgba(16, 222, 194, 0.14);
-  --teal-border: rgba(66, 245, 220, 0.36);
+  --teal: #F2C94C;
+  --teal-bright: #FFDE69;
+  --teal-hover: #DDB43A;
+  --teal-soft: rgba(242, 201, 76, 0.16);
+  --teal-border: rgba(242, 201, 76, 0.42);
 
-  --sky: #56CCF2;
-  --sky-soft: rgba(86, 204, 242, 0.14);
-  --sky-border: rgba(86, 204, 242, 0.36);
+  --sky: #A98B6C;
+  --sky-soft: rgba(136, 106, 74, 0.2);
+  --sky-border: rgba(136, 106, 74, 0.52);
 
   --green: #34E39E;
   --green-soft: rgba(52, 227, 158, 0.14);
   --green-border: rgba(52, 227, 158, 0.36);
 
-  --amber: #FFB830;
-  --amber-soft: rgba(255, 184, 48, 0.15);
-  --amber-border: rgba(255, 184, 48, 0.38);
+  --amber: #F2C94C;
+  --amber-soft: rgba(242, 201, 76, 0.16);
+  --amber-border: rgba(242, 201, 76, 0.42);
 
   /* Reserved strictly for report-emergency action, urgent states, and validation errors */
   --red: #FF4D5A;
@@ -40,12 +40,12 @@
   --red-soft: rgba(255, 77, 90, 0.14);
   --red-border: rgba(255, 77, 90, 0.4);
 
-  /* Text colors (AA contrast verified against #070B14 and #14223B) */
-  --text-primary: #F0F5FC;
-  --text-secondary: #A6B6CC;
-  --text-tertiary: #8496B0;
-  --text-muted-label: #6B7E99;
-  --text-on-teal: #031A17;
+  /* Text colors */
+  --text-primary: #F4F1EE;
+  --text-secondary: #C0B9B2;
+  --text-tertiary: #99938E;
+  --text-muted-label: #827B75;
+  --text-on-teal: #1B100A;
   --text-on-red: #FFF7F7;
 
   /* Typography */

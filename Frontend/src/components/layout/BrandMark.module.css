@@ -21,3 +21,11 @@
 .wordmark {
   line-height: 1;
 }
+
+.near {
+  color: #886a4a;
+}
+
+.aid {
+  color: var(--teal-bright);
+}

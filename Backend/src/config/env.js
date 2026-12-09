@@ -8,12 +8,15 @@ const env = {
   MONGODB_URI: process.env.MONGODB_URI,
   DB_NAME: process.env.DB_NAME || "nearaid",
   CORS_ORIGIN: process.env.CORS_ORIGIN || "http://localhost:5173",
+  // Number of proxies in front of the app (Render + Vercel = 2). Used for correct client IPs.
+  TRUST_PROXY: Number(process.env.TRUST_PROXY ?? 1),
   ACCESS_TOKEN_SECRET: process.env.ACCESS_TOKEN_SECRET,
   ACCESS_TOKEN_EXPIRY: process.env.ACCESS_TOKEN_EXPIRY || "15m",
   REFRESH_TOKEN_SECRET: process.env.REFRESH_TOKEN_SECRET,
   REFRESH_TOKEN_EXPIRY: process.env.REFRESH_TOKEN_EXPIRY || "7d",
 };
-
+console.log("MongoDB URI length:", env.MONGODB_URI.length);
+console.log("MongoDB URI starts correctly:", env.MONGODB_URI.startsWith("mongodb+srv://"));
 // Fail fast if something critical is missing
 const requiredVars = ["MONGODB_URI", "ACCESS_TOKEN_SECRET", "REFRESH_TOKEN_SECRET"];
 requiredVars.forEach((key) => {

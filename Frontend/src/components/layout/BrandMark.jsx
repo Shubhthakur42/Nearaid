@@ -12,12 +12,15 @@ export function BrandMark({ to = '/', size = 'md' }) {
         aria-hidden="true"
         className={styles.mark}
       >
-        <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#0A1220" stroke="#14B8A6" strokeOpacity="0.48" strokeWidth="1.5" />
-        <circle cx="16" cy="16" r="8.5" stroke="#14B8A6" strokeOpacity="0.4" strokeWidth="1.5" />
-        <path d="M16 7.5V11M16 21V24.5M7.5 16H11M21 16H24.5" stroke="#2DD4BF" strokeWidth="1.75" strokeLinecap="round" />
-        <circle cx="16" cy="16" r="3.25" fill="#2DD4BF" />
+        <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#171619" stroke="#886A4A" strokeOpacity="0.72" strokeWidth="1.5" />
+        <circle cx="16" cy="16" r="8.5" stroke="#886A4A" strokeOpacity="0.72" strokeWidth="1.5" />
+        <path d="M16 7.5V11M16 21V24.5M7.5 16H11M21 16H24.5" stroke="#F2C94C" strokeWidth="1.75" strokeLinecap="round" />
+        <circle cx="16" cy="16" r="3.25" fill="#F2C94C" />
       </svg>
-      <span className={styles.wordmark}>NearAid</span>
+      <span className={styles.wordmark}>
+        <span className={styles.near}>Near</span>
+        <span className={styles.aid}>Aid</span>
+      </span>
     </Link>
   );
 }
