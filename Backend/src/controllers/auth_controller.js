@@ -6,9 +6,9 @@ const { env } = require("../config");
 
 // cookie options shared across login/refresh/logout
 const cookieOptions = {
-  httpOnly: true,
-  secure: env.NODE_ENV === "production",
-  sameSite: "none",
+    httpOnly: true,
+    secure: env.NODE_ENV === "production",
+    sameSite: "none",
 };
 
 const registerUser = asyncHandler(async (req, res) => {
