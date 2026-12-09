@@ -8,7 +8,7 @@ const { env } = require("../config");
 const cookieOptions = {
   httpOnly: true,
   secure: env.NODE_ENV === "production",
-  sameSite: "strict",
+  sameSite: "none",
 };
 
 const registerUser = asyncHandler(async (req, res) => {
