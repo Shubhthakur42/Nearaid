@@ -32,6 +32,7 @@ export function EmergencyContacts() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
+  const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [otpTarget, setOtpTarget] = useState(null);
@@ -74,6 +75,7 @@ export function EmergencyContacts() {
     setEditing(null);
     setForm(EMPTY_FORM);
     setFieldErrors({});
+    setFormError('');
     setFormOpen(true);
   }
 
@@ -87,6 +89,7 @@ export function EmergencyContacts() {
       isPrimary: contact.isPrimary,
     });
     setFieldErrors({});
+    setFormError('');
     setFormOpen(true);
   }
 
@@ -98,6 +101,7 @@ export function EmergencyContacts() {
   async function saveContact() {
     setSaving(true);
     setFieldErrors({});
+    setFormError('');
     try {
       const payload = {
         ...form,
@@ -111,6 +115,7 @@ export function EmergencyContacts() {
     } catch (error) {
       const parsed = parseApiError(error, 'Could not save the emergency contact.');
       setFieldErrors(parsed.fieldErrors);
+      setFormError(parsed.message);
       toast.error(parsed.message);
     } finally {
       setSaving(false);
@@ -251,8 +256,9 @@ export function EmergencyContacts() {
           }
         >
           <div className={styles.form}>
+            {formError ? <p className={styles.formError} role="alert">{formError}</p> : null}
             <Input label="Full name" value={form.fullName} onChange={(event) => updateField('fullName', event.target.value)} error={fieldErrors.fullName} />
-            <Input label="Phone" type="tel" placeholder="+91..." value={form.phone} onChange={(event) => updateField('phone', event.target.value)} error={fieldErrors.phone} />
+            <Input label="Phone" type="tel" placeholder="+91..." hint="Use an Indian mobile number or include its country code." value={form.phone} onChange={(event) => updateField('phone', event.target.value)} error={fieldErrors.phone} />
             <Input label="Relationship" value={form.relationship} onChange={(event) => updateField('relationship', event.target.value)} error={fieldErrors.relationship} />
             <Input label="Email" type="email" optionalLabel="Optional" value={form.email} onChange={(event) => updateField('email', event.target.value)} error={fieldErrors.email} />
             <label className={styles.checkbox}>

@@ -66,7 +66,16 @@
 .form {
   display: grid;
   gap: var(--space-4);
-  min-inline-size: min(32rem, 75vw);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.formError {
+  padding: var(--space-3);
+  border: 1px solid var(--red-border);
+  border-radius: var(--radius-sm);
+  background: var(--red-soft);
+  color: #fca5a5;
 }
 
 .checkbox {
