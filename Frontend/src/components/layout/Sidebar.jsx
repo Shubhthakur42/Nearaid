@@ -9,6 +9,7 @@ import {
   PhoneCall,
   Radar,
   ShieldCheck,
+  Settings,
   UserCheck,
   Users,
   X,
@@ -29,6 +30,7 @@ const ICONS = {
   LayoutDashboard,
   Radar,
   ShieldCheck,
+  Settings,
   UserCheck,
   Users,
 };
@@ -122,6 +124,9 @@ export function Sidebar({ open, onClose }) {
           {groups.map((group) => {
             const visibleItems = group.items.filter((item) => {
               if (item.requireApprovedResponder && user?.responderStatus !== 'approved') {
+                return false;
+              }
+              if (item.feature === 'sos' && import.meta.env.VITE_SOS_ENABLED !== 'true') {
                 return false;
               }
               return true;

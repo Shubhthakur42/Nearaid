@@ -10,6 +10,7 @@ import { EmergencyTracker } from '../pages/requester/EmergencyTracker';
 import { MyRequests } from '../pages/requester/MyRequests';
 import { NearbyRequests } from '../pages/responder/NearbyRequests';
 import { MyResponses } from '../pages/responder/MyResponses';
+import { EmergencyContacts } from '../pages/settings/EmergencyContacts';
 import { AdminOverview } from '../pages/admin/AdminOverview';
 import { AdminApplications } from '../pages/admin/AdminApplications';
 import { AdminUsers } from '../pages/admin/AdminUsers';
@@ -26,6 +27,7 @@ import { GuestRoute, ProtectedRoute } from './ProtectedRoute';
 
 export function AppRoutes() {
   const location = useLocation();
+  const sosEnabled = import.meta.env.VITE_SOS_ENABLED === 'true';
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
@@ -64,6 +66,9 @@ export function AppRoutes() {
           path="/my-responses"
           element={<MyResponses />}
         />
+        {sosEnabled ? (
+          <Route path="/settings/emergency-contacts" element={<EmergencyContacts />} />
+        ) : null}
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={['user']} requireApprovedResponder />}>

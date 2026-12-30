@@ -54,17 +54,31 @@ export function UserMenu() {
               </span>
             </Link>
 
-            <div
-              role="menuitem"
-              aria-disabled="true"
-              className={`${styles.menuItem} ${styles.menuItemMuted}`}
-            >
-              <span className={styles.menuItemLeft}>
-                <Settings size={15} aria-hidden="true" />
-                <span>Account settings</span>
-              </span>
-              <span className={styles.soonTag}>Coming soon</span>
-            </div>
+            {import.meta.env.VITE_SOS_ENABLED === 'true' && !isAdmin ? (
+              <Link
+                to="/settings/emergency-contacts"
+                role="menuitem"
+                className={styles.menuItem}
+                onClick={close}
+              >
+                <span className={styles.menuItemLeft}>
+                  <Settings size={15} aria-hidden="true" />
+                  <span>Emergency contacts</span>
+                </span>
+              </Link>
+            ) : (
+              <div
+                role="menuitem"
+                aria-disabled="true"
+                className={`${styles.menuItem} ${styles.menuItemMuted}`}
+              >
+                <span className={styles.menuItemLeft}>
+                  <Settings size={15} aria-hidden="true" />
+                  <span>Account settings</span>
+                </span>
+                <span className={styles.soonTag}>Coming soon</span>
+              </div>
+            )}
           </div>
 
           <div className={styles.menuDivider} role="separator" />

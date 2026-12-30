@@ -22,6 +22,13 @@ export const USER_NAVIGATION = [
         to: '/my-requests',
         icon: 'ClipboardList',
       },
+      {
+        id: 'emergency-contacts',
+        label: 'Emergency contacts',
+        to: '/settings/emergency-contacts',
+        icon: 'Settings',
+        feature: 'sos',
+      },
     ],
   },
   {
