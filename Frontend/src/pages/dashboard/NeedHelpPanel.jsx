@@ -10,6 +10,7 @@ import {
   getSeverityMeta,
 } from '../../utils/status';
 import { Badge, Button, EmptyState, Skeleton } from '../../components/ui';
+import { SosFlow } from '../../components/sos/SosFlow';
 import styles from './Dashboard.module.css';
 
 const ACTIVE_STATUSES = new Set(['open', 'accepted', 'responding']);
@@ -90,10 +91,13 @@ export function NeedHelpPanel() {
             Share your location and emergency type so an approved nearby responder can accept and head toward you. In a life-threatening emergency, call <strong>112</strong> first.
           </p>
         </div>
-        <Button as={Link} to="/emergency/new" variant="emergency" size="lg">
-          <AlertTriangle size={17} aria-hidden="true" style={{ display: 'inline', verticalAlign: 'text-bottom', marginInlineEnd: '0.4rem' }} />
-          Report an emergency
-        </Button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <Button as={Link} to="/emergency/new" variant="emergency" size="lg">
+            <AlertTriangle size={17} aria-hidden="true" style={{ display: 'inline', verticalAlign: 'text-bottom', marginInlineEnd: '0.4rem' }} />
+            Report an emergency
+          </Button>
+          {import.meta.env.VITE_SOS_ENABLED === 'true' ? <SosFlow /> : null}
+        </div>
       </section>
 
       <section className={styles.statsGrid} aria-label="Your request summary">

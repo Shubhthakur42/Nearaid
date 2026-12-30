@@ -1,0 +1,35 @@
+.label {
+  margin-inline-start: 0.35rem;
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 34rem;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.locationPending,
+.locationReady,
+.call112,
+.fallback {
+  margin: 0;
+}
+
+.locationReady {
+  color: #86efac;
+}
+
+.locationPending {
+  color: var(--text-secondary);
+}
+
+.call112 {
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.fallback {
+  color: var(--text-tertiary);
+}

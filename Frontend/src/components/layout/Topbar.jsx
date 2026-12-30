@@ -4,6 +4,7 @@ import { useAuth } from '../../context/useAuth';
 import { Button } from '../ui';
 import { NotificationMenu } from './NotificationMenu';
 import { UserMenu } from './UserMenu';
+import { SosFlow } from '../sos/SosFlow';
 import styles from './Topbar.module.css';
 
 export function Topbar({ title, onOpenSidebar }) {
@@ -25,22 +26,25 @@ export function Topbar({ title, onOpenSidebar }) {
 
       <div className={styles.right}>
         {user?.role === 'user' ? (
-          <Button
-            as={Link}
-            to="/emergency/new"
-            variant="emergency"
-            size="sm"
-            aria-label="Report emergency"
-          >
-            <AlertTriangle
-              size={15}
-              aria-hidden="true"
-              style={{ display: 'inline', verticalAlign: 'text-bottom' }}
-            />
-            <span className={styles.reportBtnLabel} style={{ marginInlineStart: '0.35rem' }}>
-              Report emergency
-            </span>
-          </Button>
+          <>
+            {import.meta.env.VITE_SOS_ENABLED === 'true' ? <SosFlow compact /> : null}
+            <Button
+              as={Link}
+              to="/emergency/new"
+              variant="emergency"
+              size="sm"
+              aria-label="Report emergency"
+            >
+              <AlertTriangle
+                size={15}
+                aria-hidden="true"
+                style={{ display: 'inline', verticalAlign: 'text-bottom' }}
+              />
+              <span className={styles.reportBtnLabel} style={{ marginInlineStart: '0.35rem' }}>
+                Report emergency
+              </span>
+            </Button>
+          </>
         ) : null}
 
         <NotificationMenu />

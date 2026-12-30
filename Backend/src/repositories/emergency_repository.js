@@ -39,7 +39,7 @@ class EmergencyRepository extends CrudRepository {
       requester: requesterId,
       source: "sos",
       status: { $in: ["open", "accepted", "responding"] },
-    });
+    }).populate("responder", "name email phone");
   }
 
   // Responder's history of emergencies they responded to

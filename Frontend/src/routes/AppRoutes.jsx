@@ -11,6 +11,7 @@ import { MyRequests } from '../pages/requester/MyRequests';
 import { NearbyRequests } from '../pages/responder/NearbyRequests';
 import { MyResponses } from '../pages/responder/MyResponses';
 import { EmergencyContacts } from '../pages/settings/EmergencyContacts';
+import { ActiveSos } from '../pages/sos/ActiveSos';
 import { AdminOverview } from '../pages/admin/AdminOverview';
 import { AdminApplications } from '../pages/admin/AdminApplications';
 import { AdminUsers } from '../pages/admin/AdminUsers';
@@ -67,7 +68,10 @@ export function AppRoutes() {
           element={<MyResponses />}
         />
         {sosEnabled ? (
-          <Route path="/settings/emergency-contacts" element={<EmergencyContacts />} />
+          <>
+            <Route path="/settings/emergency-contacts" element={<EmergencyContacts />} />
+            <Route path="/sos/active" element={<ActiveSos />} />
+          </>
         ) : null}
       </Route>
 
