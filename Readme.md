@@ -404,6 +404,42 @@ Coordinates are always `[longitude, latitude]`, the reverse of what the browser'
 
 ---
 
+## Emergency SOS and trusted contacts
+
+Emergency SOS is an optional, additive feature behind two flags:
+
+- Backend: `SOS_ENABLED=false`
+- Frontend: `VITE_SOS_ENABLED=false`
+
+When disabled, existing pages and APIs behave as before and no SOS routes are mounted.
+The backend reuses the Emergency model for SOS incidents, with `source: "sos"` and
+`type: "other"` / `severity: "critical"`. Trusted contacts and SMS notification records
+use separate collections, so contact phone numbers do not appear in Emergency responses.
+
+SMS configuration:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `SMS_PROVIDER` | `console` | `console` only logs SMS; `twilio` enables Twilio |
+| `TWILIO_ACCOUNT_SID` | unset | Twilio account SID |
+| `TWILIO_AUTH_TOKEN` | unset | Twilio auth token |
+| `TWILIO_FROM_NUMBER` | unset | Approved Twilio sender number |
+| `PHONE_DEFAULT_REGION` | `IN` | Default region used for E.164 normalization |
+| `OTP_TTL_SECONDS` | `300` | OTP lifetime |
+| `OTP_SEND_COOLDOWN_SECONDS` | `60` | Minimum send interval |
+| `OTP_MAX_ATTEMPTS` | `5` | Maximum OTP confirmation attempts |
+| `SOS_LOCATION_UPDATE_INTERVAL_SECONDS` | `10` | Minimum normal location update interval |
+
+Use `DB_NAME=nearaid_dev` for development and integration testing. Never run the SOS
+feature tests or scripts against the production database. Twilio trial accounts may
+message only verified recipient numbers, and Indian SMS sending has sender/regulatory
+registration requirements. The console provider allows all SOS state and UI behavior
+to be tested without carrier credentials.
+
+Detailed request examples are available in [docs/sos_api.md](./docs/sos_api.md).
+
+---
+
 ## 15. Setup instructions
 
 ### Prerequisites

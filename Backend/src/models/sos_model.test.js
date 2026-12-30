@@ -211,4 +211,53 @@ describe("Emergency SOS", () => {
 
     env.SMS_PROVIDER = "console";
   });
+
+  test("report emergency and nearby/accept behavior remain compatible", async () => {
+    const requester = await createUser({ email: "reporter@example.com" });
+    const responder = await createUser({ email: "nearby@example.com", name: "Nearby Responder" });
+    responder.responderStatus = "approved";
+    await responder.save();
+    await EmergencyContact.create({
+      owner: requester._id,
+      fullName: "Private Contact",
+      phone: "+919876543299",
+      relationship: "Family",
+      verified: true,
+    });
+
+    const report = await supertest(app)
+      .post("/api/v1/emergency")
+      .set("Authorization", bearer(requester))
+      .send({
+        type: "medical",
+        severity: "high",
+        description: "Existing report flow",
+        coordinates: [77.1001, 28.6001],
+      });
+    expect(report.status).toBe(201);
+    expect(report.body.data.source).toBe("report");
+
+    const sos = await Emergency.create({
+      requester: requester._id,
+      type: "other",
+      severity: "critical",
+      location: { type: "Point", coordinates: [77.1002, 28.6002] },
+      status: "open",
+      source: "sos",
+    });
+
+    const nearby = await supertest(app)
+      .get("/api/v1/emergency/nearby")
+      .query({ lng: 77.1, lat: 28.6, maxDistance: 5000 })
+      .set("Authorization", bearer(responder));
+    expect(nearby.status).toBe(200);
+    expect(nearby.body.data[0].source).toBe("sos");
+    expect(nearby.body.data[0].location.coordinates).toEqual([77.1, 28.6]);
+    expect(JSON.stringify(nearby.body)).not.toContain("+919876543299");
+
+    const accepted = await supertest(app)
+      .patch(`/api/v1/emergency/${sos._id}/accept`)
+      .set("Authorization", bearer(responder));
+    expect(accepted.status).toBe(200);
+  });
 });
