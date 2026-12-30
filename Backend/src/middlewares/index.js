@@ -3,7 +3,7 @@ const errorMiddleware = require("./error_middleware");
 const notFound = require("./notFound_middleware");
 const { verifyJWT, authorizeRoles, requireApprovedResponder } = require("./auth_middleware");
 const validate = require("./validate_middleware");
-const { authLimiter, apiLimiter } = require("./rate_limit_middleware");
+const { authLimiter, apiLimiter, otpLimiter } = require("./rate_limit_middleware");
 
 module.exports = {
   errorMiddleware,
@@ -14,4 +14,5 @@ module.exports = {
   validate,
   authLimiter,
   apiLimiter,
+  otpLimiter,
 };

@@ -23,4 +23,12 @@ const apiLimiter = rateLimit({
   handler: rejectWith("Too many requests. Please slow down."),
 });
 
-module.exports = { authLimiter, apiLimiter };
+const otpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: rejectWith("Too many OTP requests or attempts. Please wait before trying again."),
+});
+
+module.exports = { authLimiter, apiLimiter, otpLimiter };

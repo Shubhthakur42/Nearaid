@@ -14,6 +14,13 @@ const env = {
   ACCESS_TOKEN_EXPIRY: process.env.ACCESS_TOKEN_EXPIRY || "15m",
   REFRESH_TOKEN_SECRET: process.env.REFRESH_TOKEN_SECRET,
   REFRESH_TOKEN_EXPIRY: process.env.REFRESH_TOKEN_EXPIRY || "7d",
+  SOS_ENABLED: process.env.SOS_ENABLED === "true",
+  SMS_PROVIDER: process.env.SMS_PROVIDER || "console",
+  PHONE_DEFAULT_REGION: process.env.PHONE_DEFAULT_REGION || "IN",
+  OTP_TTL_SECONDS: Number(process.env.OTP_TTL_SECONDS || 300),
+  OTP_SEND_COOLDOWN_SECONDS: Number(process.env.OTP_SEND_COOLDOWN_SECONDS || 60),
+  OTP_MAX_ATTEMPTS: Number(process.env.OTP_MAX_ATTEMPTS || 5),
+  SOS_LOCATION_UPDATE_INTERVAL_SECONDS: Number(process.env.SOS_LOCATION_UPDATE_INTERVAL_SECONDS || 10),
 };
 console.log("MongoDB URI length:", env.MONGODB_URI.length);
 console.log("MongoDB URI starts correctly:", env.MONGODB_URI.startsWith("mongodb+srv://"));
