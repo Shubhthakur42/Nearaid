@@ -3,13 +3,13 @@ const { sosService } = require("../services");
 const { ApiResponse } = require("../utils");
 
 const activateSos = asyncHandler(async (req, res) => {
-  const sos = await sosService.activate(req.user._id, req.body, req.ip);
+  const sos = await sosService.activate(req.user, req.body, req.ip);
   return res.status(201).json(new ApiResponse(201, sos, "SOS activated"));
 });
 
 const getActiveSos = asyncHandler(async (req, res) => {
-  const sos = await sosService.getActive(req.user._id);
-  return res.status(200).json(new ApiResponse(200, sos, sos ? "Active SOS fetched" : "No active SOS"));
+  const result = await sosService.getActive(req.user._id);
+  return res.status(200).json(new ApiResponse(200, result, result ? "Active SOS fetched" : "No active SOS"));
 });
 
 const getSosHistory = asyncHandler(async (req, res) => {
@@ -35,6 +35,11 @@ const updateSosLocation = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, sos, "SOS location updated"));
 });
 
+const shareSosLocation = asyncHandler(async (req, res) => {
+  const sos = await sosService.shareLocation(req.user, req.params.id, req.body, req.ip);
+  return res.status(200).json(new ApiResponse(200, sos, "SOS location shared with verified contacts"));
+});
+
 module.exports = {
   activateSos,
   getActiveSos,
@@ -42,4 +47,5 @@ module.exports = {
   cancelSos,
   resolveSos,
   updateSosLocation,
+  shareSosLocation,
 };

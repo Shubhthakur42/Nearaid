@@ -1,4 +1,9 @@
-const { emergencyRepository, auditLogRepository } = require("../repositories");
+const {
+  emergencyRepository,
+  auditLogRepository,
+  userRepository,
+} = require("../repositories");
+const smsNotificationService = require("./sms_notification_service");
 const { ApiError } = require("../utils");
 const { env } = require("../config");
 
@@ -16,7 +21,7 @@ const validateCoordinates = (coordinates) => {
 };
 
 class SosService {
-  async activate(ownerId, { coordinates, accuracy }, ip) {
+  async activate(owner, { coordinates, accuracy }, ip) {
     const location = validateCoordinates(coordinates);
     if (accuracy !== undefined && (!Number.isFinite(Number(accuracy)) || Number(accuracy) < 0)) {
       throw new ApiError(400, "Accuracy must be a non-negative number");
@@ -24,7 +29,7 @@ class SosService {
 
     try {
       const sos = await emergencyRepository.create({
-        requester: ownerId,
+        requester: owner._id,
         type: "other",
         severity: "critical",
         description: "Emergency SOS",
@@ -34,8 +39,14 @@ class SosService {
         accuracy: accuracy === undefined ? null : Number(accuracy),
         locationUpdatedAt: new Date(),
       });
-      await this._audit(ownerId, "sos_activate", sos._id, ip);
-      return sos;
+      await this._audit(owner._id, "sos_activate", sos._id, ip);
+      let notifications = [];
+      try {
+        notifications = await smsNotificationService.notifyActivation(sos, owner.name);
+      } catch {
+        notifications = [];
+      }
+      return { sos, notifications };
     } catch (error) {
       if (error && error.code === 11000) {
         throw new ApiError(409, "You already have an active SOS");
@@ -45,7 +56,12 @@ class SosService {
   }
 
   async getActive(ownerId) {
-    return emergencyRepository.findActiveSosByRequester(ownerId);
+    const sos = await emergencyRepository.findActiveSosByRequester(ownerId);
+    if (!sos) return null;
+    return {
+      sos,
+      notifications: await smsNotificationService.listForSos(sos._id),
+    };
   }
 
   async getHistory(ownerId, options) {
@@ -62,6 +78,10 @@ class SosService {
       cancelledAt: new Date(),
     });
     await this._audit(ownerId, "sos_cancel", sosId, ip);
+    try {
+      const owner = await userRepository.findById(ownerId);
+      await smsNotificationService.notifyEnded(updated, owner?.name || "The SOS owner");
+    } catch {}
     return updated;
   }
 
@@ -75,6 +95,10 @@ class SosService {
       resolvedAt: new Date(),
     });
     await this._audit(ownerId, "sos_resolve", sosId, ip);
+    try {
+      const owner = await userRepository.findById(ownerId);
+      await smsNotificationService.notifyEnded(updated, owner?.name || "The SOS owner");
+    } catch {}
     return updated;
   }
 
@@ -102,6 +126,14 @@ class SosService {
     if (accuracy !== undefined) updates.accuracy = Number(accuracy);
     const updated = await emergencyRepository.updateById(sosId, updates);
     await this._audit(ownerId, "sos_location_update", sosId, ip);
+    return updated;
+  }
+
+  async shareLocation(owner, sosId, data, ip) {
+    const updated = await this.updateLocation(owner._id, sosId, data, ip);
+    try {
+      await smsNotificationService.notifyLocationUpdate(updated, owner.name);
+    } catch {}
     return updated;
   }
 

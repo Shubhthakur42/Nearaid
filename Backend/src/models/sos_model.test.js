@@ -10,7 +10,8 @@ const mongoose = require("mongoose");
 const supertest = require("supertest");
 const jwt = require("jsonwebtoken");
 const { MongoMemoryServer } = require("mongodb-memory-server");
-const { User, Emergency } = require("./index");
+const { User, Emergency, EmergencyContact, SmsNotification } = require("./index");
+const { env } = require("../config");
 
 let mongo;
 let app;
@@ -28,7 +29,12 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
-  await Promise.all([User.deleteMany({}), Emergency.deleteMany({})]);
+  await Promise.all([
+    User.deleteMany({}),
+    Emergency.deleteMany({}),
+    EmergencyContact.deleteMany({}),
+    SmsNotification.deleteMany({}),
+  ]);
 });
 
 const createUser = async (overrides = {}) =>
@@ -128,7 +134,7 @@ describe("Emergency SOS", () => {
 
     const active = await supertest(app).get("/api/v1/sos/active").set(ownerHeaders);
     expect(active.status).toBe(200);
-    expect(active.body.data._id).toBe(String(sos._id));
+    expect(active.body.data.sos._id).toBe(String(sos._id));
 
     const history = await supertest(app).get("/api/v1/sos/history").set(ownerHeaders);
     expect(history.status).toBe(200);
@@ -175,5 +181,34 @@ describe("Emergency SOS", () => {
       .set(headers)
       .send({ coordinates: [77.2, 28.7] });
     expect(location.status).toBe(400);
+  });
+
+  test("SMS failure still activates SOS with a failed notification record", async () => {
+    const owner = await createUser({ email: "sms-failure@example.com", name: "SMS Owner" });
+    await EmergencyContact.create({
+      owner: owner._id,
+      fullName: "Verified Contact",
+      phone: "+919876543219",
+      relationship: "Friend",
+      verified: true,
+      verifiedAt: new Date(),
+    });
+
+    env.SMS_PROVIDER = "twilio";
+    env.TWILIO_ACCOUNT_SID = undefined;
+    env.TWILIO_AUTH_TOKEN = undefined;
+    env.TWILIO_FROM_NUMBER = undefined;
+
+    const activated = await supertest(app)
+      .post("/api/v1/sos/activate")
+      .set("Authorization", bearer(owner))
+      .send({ coordinates: [77.1, 28.6], accuracy: 10 });
+
+    expect(activated.status).toBe(201);
+    expect(activated.body.data.notifications[0].status).toBe("failed");
+    const record = await SmsNotification.findOne({ sos: activated.body.data.sos._id });
+    expect(record.status).toBe("failed");
+
+    env.SMS_PROVIDER = "console";
   });
 });

@@ -4,6 +4,7 @@ const userRepository = require("./user_repository");
 const emergencyRepository = require("./emergency_repository");
 const emergencyContactRepository = require("./emergency_contact_repository");
 const auditLogRepository = require("./audit_log_repository");
+const smsNotificationRepository = require("./sms_notification_repository");
 
 module.exports = {
   CrudRepository,
@@ -11,4 +12,5 @@ module.exports = {
   emergencyRepository,
   emergencyContactRepository,
   auditLogRepository,
+  smsNotificationRepository,
 };

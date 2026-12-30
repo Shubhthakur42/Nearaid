@@ -3,6 +3,7 @@ const { parsePhoneNumberFromString } = require("libphonenumber-js");
 const { env } = require("../config");
 const { emergencyContactRepository, auditLogRepository } = require("../repositories");
 const { ApiError } = require("../utils");
+const { sendSms } = require("./sms_provider");
 
 const normalizePhone = (value) => {
   const phone = parsePhoneNumberFromString(String(value || "").trim(), env.PHONE_DEFAULT_REGION);
@@ -136,10 +137,18 @@ class EmergencyContactService {
     contact.otpSentAt = new Date();
     await contact.save();
 
-    // The OTP delivery provider is intentionally not added in this phase.
-    // A real phone OTP provider will be integrated in a later phase.
+    let delivery = "skipped";
+    try {
+      const result = await sendSms({
+        to: contact.phone,
+        body: `Your NearAid verification code is ${code}. It expires in ${env.OTP_TTL_SECONDS} seconds.`,
+      });
+      delivery = result.status;
+    } catch {
+      delivery = "failed";
+    }
     await this._audit(owner._id, "contact_otp_sent", contact._id, ip);
-    return { expiresInSeconds: env.OTP_TTL_SECONDS, delivery: "pending" };
+    return { expiresInSeconds: env.OTP_TTL_SECONDS, delivery };
   }
 
   async confirmCode(owner, contactId, code, ip) {

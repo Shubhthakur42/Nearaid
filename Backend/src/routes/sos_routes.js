@@ -8,6 +8,7 @@ const {
   cancelSos,
   resolveSos,
   updateSosLocation,
+  shareSosLocation,
 } = require("../controllers/sos_controller");
 const {
   verifyJWT,
@@ -26,5 +27,6 @@ router.get("/history", getSosHistory);
 router.patch("/:id/cancel", cancelSos);
 router.patch("/:id/resolve", resolveSos);
 router.patch("/:id/location", sosLocationLimiter, sosLocationValidator, validate, updateSosLocation);
+router.patch("/:id/share-location", sosLocationLimiter, sosLocationValidator, validate, shareSosLocation);
 
 module.exports = router;
