@@ -36,7 +36,7 @@ const sosActivationLimiter = rateLimit({
   limit: 5,
   standardHeaders: true,
   legacyHeaders: false,
-  keyGenerator: (req) => (req.user ? String(req.user._id) : req.ip),
+  keyGenerator: (req) => String(req.user._id),
   handler: rejectWith("Too many SOS activations. Please wait before trying again."),
 });
 
@@ -45,7 +45,7 @@ const sosLocationLimiter = rateLimit({
   limit: 6,
   standardHeaders: true,
   legacyHeaders: false,
-  keyGenerator: (req) => (req.user ? String(req.user._id) : req.ip),
+  keyGenerator: (req) => String(req.user._id),
   handler: rejectWith("Too many SOS location updates. Please wait before trying again."),
 });
 
