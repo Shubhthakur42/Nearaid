@@ -31,4 +31,28 @@ const otpLimiter = rateLimit({
   handler: rejectWith("Too many OTP requests or attempts. Please wait before trying again."),
 });
 
-module.exports = { authLimiter, apiLimiter, otpLimiter };
+const sosActivationLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => (req.user ? String(req.user._id) : req.ip),
+  handler: rejectWith("Too many SOS activations. Please wait before trying again."),
+});
+
+const sosLocationLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 6,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => (req.user ? String(req.user._id) : req.ip),
+  handler: rejectWith("Too many SOS location updates. Please wait before trying again."),
+});
+
+module.exports = {
+  authLimiter,
+  apiLimiter,
+  otpLimiter,
+  sosActivationLimiter,
+  sosLocationLimiter,
+};

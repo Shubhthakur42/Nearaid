@@ -80,7 +80,9 @@ class EmergencyService {
       const obj = request.toObject();
       obj.location = coarsenLocation(obj.location);
       return obj;
-    });
+    }).sort((a, b) =>
+      (b.source === "sos" ? 1 : 0) - (a.source === "sos" ? 1 : 0)
+    );
   }
 
   // An approved responder claims an open request
@@ -146,6 +148,15 @@ class EmergencyService {
     }
     if (String(emergency.requester) !== String(requesterId)) {
       throw new ApiError(403, "You can only cancel your own emergency requests");
+    }
+    if (emergency.source === "sos") {
+      if (!["open", "accepted", "responding"].includes(emergency.status)) {
+        throw new ApiError(400, "Only active SOS requests can be cancelled");
+      }
+      return emergencyRepository.updateById(emergencyId, {
+        status: "cancelled",
+        cancelledAt: new Date(),
+      });
     }
     if (emergency.status !== "open") {
       throw new ApiError(400, "Only open requests can be cancelled");

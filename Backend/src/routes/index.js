@@ -5,6 +5,7 @@ const emergencyRoutes = require("./emergency_routes");
 const adminRoutes = require("./admin_routes");
 const responderRoutes = require("./responder_routes");
 const emergencyContactRoutes = require("./emergency_contact_routes");
+const sosRoutes = require("./sos_routes");
 const { env } = require("../config");
 
 const router = express.Router();
@@ -18,6 +19,7 @@ router.use("/responder", responderRoutes);
 
 if (env.SOS_ENABLED) {
   router.use("/contacts", emergencyContactRoutes);
+  router.use("/sos", sosRoutes);
 }
 
 module.exports = router;

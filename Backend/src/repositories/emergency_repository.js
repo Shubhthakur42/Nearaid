@@ -25,6 +25,23 @@ class EmergencyRepository extends CrudRepository {
       .limit(limit);
   }
 
+  async findSosByRequester(requesterId, options = {}) {
+    const { skip = 0, limit = 20 } = options;
+    return this.model
+      .find({ requester: requesterId, source: "sos" })
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+  }
+
+  async findActiveSosByRequester(requesterId) {
+    return this.model.findOne({
+      requester: requesterId,
+      source: "sos",
+      status: { $in: ["open", "accepted", "responding"] },
+    });
+  }
+
   // Responder's history of emergencies they responded to
   async findByResponder(responderId, options = {}) {
     const { skip = 0, limit = 20 } = options;

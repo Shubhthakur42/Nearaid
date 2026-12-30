@@ -43,6 +43,17 @@ const emergencySchema = new mongoose.Schema(
       enum: STATUS_FLOW,
       default: "open",
     },
+    source: {
+      type: String,
+      enum: ["report", "sos"],
+      default: "report",
+      index: true,
+    },
+    accuracy: {
+      type: Number,
+      min: 0,
+      default: null,
+    },
     responder: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -51,11 +62,23 @@ const emergencySchema = new mongoose.Schema(
     acceptedAt: { type: Date, default: null },
     respondingAt: { type: Date, default: null },
     resolvedAt: { type: Date, default: null },
+    cancelledAt: { type: Date, default: null },
+    locationUpdatedAt: { type: Date, default: null },
   },
   { timestamps: true }
 );
 
 emergencySchema.index({ location: "2dsphere" });
+emergencySchema.index(
+  { requester: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      source: "sos",
+      status: { $in: ["open", "accepted", "responding"] },
+    },
+  }
+);
 
 const Emergency = mongoose.model("Emergency", emergencySchema);
 

@@ -6,6 +6,7 @@ const {
   emergencyContactUpdateValidator,
   confirmContactCodeValidator,
 } = require("./emergency_contact_validator");
+const { activateSosValidator, sosLocationValidator } = require("./sos_validator");
 
 module.exports = {
   registerValidator,
@@ -16,4 +17,6 @@ module.exports = {
   emergencyContactValidator,
   emergencyContactUpdateValidator,
   confirmContactCodeValidator,
+  activateSosValidator,
+  sosLocationValidator,
 };
